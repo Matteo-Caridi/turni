@@ -7,6 +7,7 @@ import { loadSchedule, saveSchedule, scheduleReducer } from './state/schedule'
 import { download, scheduleCsv } from './ui/csv'
 import { dayLabel, formatEuro, weekLabel } from './ui/format'
 import { ShiftDialog, type ShiftDraft } from './ui/ShiftDialog'
+import { ThemeToggle } from './ui/ThemeToggle'
 import { WeekGrid } from './ui/WeekGrid'
 
 const today = toIsoDate(new Date())
@@ -160,6 +161,7 @@ export default function App() {
           <button type="button" className="button" onClick={() => window.print()}>
             Stampa
           </button>
+          <ThemeToggle />
         </div>
       </header>
 

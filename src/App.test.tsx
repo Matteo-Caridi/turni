@@ -1,9 +1,13 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
-beforeEach(() => localStorage.clear())
+beforeEach(() => {
+  cleanup()
+  localStorage.clear()
+  delete document.documentElement.dataset.theme
+})
 
 describe('App', () => {
   it('lists the problems in the demo week', () => {
@@ -30,5 +34,17 @@ describe('App', () => {
     await user.click(screen.getAllByRole('button', { name: /^Aggiungi turno: Luca Moretti/ })[0])
     await user.click(screen.getByRole('button', { name: 'Aggiungi turno' }))
     expect(screen.getByText(/^Turno aggiunto: Luca/)).toBeInTheDocument()
+  })
+})
+
+describe('theme', () => {
+  it('switches theme and remembers it', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Passa al tema scuro' }))
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    unmount()
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'Passa al tema chiaro' })).toBeInTheDocument()
   })
 })
