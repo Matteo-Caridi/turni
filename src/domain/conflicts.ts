@@ -34,29 +34,39 @@ export function findConflicts(schedule: Schedule, week: IsoDate): Conflict[] {
 }
 
 /**
- * Overlaps and short rests between consecutive shifts. Shifts are compared with
- * their neighbours outside the week too, so Sunday night against Monday morning
- * is caught; a conflict is reported if at least one of the two is in the week.
+ * Check every overlapping pair and the rest after the latest shift end.
+ * Include shifts outside the week when they conflict with a shift inside it.
  */
 function pairConflicts(sorted: Shift[], days: Set<IsoDate>): Conflict[] {
   const conflicts: Conflict[] = []
-  for (let i = 1; i < sorted.length; i++) {
-    const previous = sorted[i - 1]
-    const current = sorted[i]
-    if (!days.has(previous.date) && !days.has(current.date)) continue
+  let latestEnd: { shift: Shift; end: number } | undefined
+  let active: { shift: Shift; end: number }[] = []
+  for (const current of sorted) {
+    const { start, end } = shiftInterval(current)
+    const inWeek = days.has(current.date)
+    active = active.filter((previous) => previous.end > start)
+    for (const { shift } of active) {
+      if (inWeek || days.has(shift.date)) {
+        conflicts.push({ kind: 'overlap', shiftIds: [shift.id, current.id], employeeId: current.employeeId })
+      }
+    }
 
-    const gap = shiftInterval(current).start - shiftInterval(previous).end
-    const shiftIds: [string, string] = [previous.id, current.id]
-    if (gap < 0) {
-      conflicts.push({ kind: 'overlap', shiftIds, employeeId: current.employeeId })
-    } else if (gap < MIN_REST_HOURS * HOUR) {
+    if (
+      active.length === 0 &&
+      latestEnd &&
+      start - latestEnd.end < MIN_REST_HOURS * HOUR &&
+      (inWeek || days.has(latestEnd.shift.date))
+    ) {
       conflicts.push({
         kind: 'rest',
-        shiftIds,
+        shiftIds: [latestEnd.shift.id, current.id],
         employeeId: current.employeeId,
-        restMinutes: Math.round(gap / 60_000),
+        restMinutes: Math.round((start - latestEnd.end) / 60_000),
       })
     }
+    const interval = { shift: current, end }
+    active.push(interval)
+    if (!latestEnd || end >= latestEnd.end) latestEnd = interval
   }
   return conflicts
 }

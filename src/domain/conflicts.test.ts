@@ -40,6 +40,19 @@ describe('findConflicts', () => {
     ])
   })
 
+  it('reports nested overlaps and measures rest from the latest end', () => {
+    const long = shift(WEEK, '08:00', '18:00')
+    const first = shift(WEEK, '09:00', '10:00')
+    const second = shift(WEEK, '11:00', '12:00')
+    const next = shift('2026-12-08', '01:00', '03:00')
+
+    expect(findConflicts(schedule([long, first, second, next]), WEEK)).toEqual([
+      { kind: 'overlap', shiftIds: [long.id, first.id], employeeId: 'anna' },
+      { kind: 'overlap', shiftIds: [long.id, second.id], employeeId: 'anna' },
+      { kind: 'rest', shiftIds: [long.id, next.id], employeeId: 'anna', restMinutes: 420 },
+    ])
+  })
+
   it('accepts back-to-back shifts as an overlap-free but short rest', () => {
     const a = shift('2026-12-07', '07:00', '13:00')
     const b = shift('2026-12-07', '13:00', '15:00')
