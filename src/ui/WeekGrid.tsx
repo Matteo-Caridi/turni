@@ -158,7 +158,8 @@ function ShiftChip({ shift, employee, problems, onEdit, onKeyMove }: ChipProps) 
   })
   const style = transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined
   const hasProblems = Boolean(problems?.length)
-  const label = `${employee.name}, ${dayLabel(shift.date)}, dalle ${shift.start} alle ${shift.end}, ${formatHours(
+  // The accessible name starts with the visible text, so voice control users can say what they see.
+  const label = `${shift.start}–${shift.end}, ${employee.name}, ${dayLabel(shift.date)}, ${formatHours(
     shiftMinutes(shift),
   )}.${hasProblems ? ' Attenzione: ' + problems!.join(' ') : ''}`
 

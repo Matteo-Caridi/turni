@@ -16,7 +16,7 @@ describe('App', () => {
   it('moves a shift with Alt and the arrow keys, and announces it', async () => {
     const user = userEvent.setup()
     render(<App />)
-    const chip = screen.getAllByRole('button', { name: /^Giulia Ferrero, lunedì/ })[0]
+    const chip = screen.getAllByRole('button', { name: /Giulia Ferrero, lunedì/ })[0]
     chip.focus()
     await user.keyboard('{Alt>}{ArrowRight}{/Alt}')
     expect(screen.getByText(/^Turno spostato: Giulia, martedì/)).toBeInTheDocument()
