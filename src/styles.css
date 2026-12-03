@@ -1,0 +1,560 @@
+/* Primitives: raw values. Components never use these directly. */
+:root {
+  --paper-50: #f6f5f1;
+  --paper-0: #ffffff;
+  --ink-900: #1b201d;
+  --ink-600: #56605a;
+  --ink-200: #d9ddd6;
+  --ink-100: #ebede7;
+  --basil-700: #24583f;
+  --basil-100: #e1eee6;
+  --amber-700: #8a5a00;
+  --amber-100: #fbf0d6;
+  --brick-700: #a8321f;
+  --brick-100: #fbe4df;
+  --night-950: #121614;
+  --night-900: #1a1f1c;
+  --night-800: #242a26;
+  --night-600: #3a423d;
+  --mist-200: #e6ebe7;
+  --mist-400: #a5afa8;
+  --basil-300: #8ccaa8;
+  --amber-300: #f2c76b;
+  --brick-300: #f29d8c;
+}
+
+/* Semantic tokens: what components use. Dark mode remaps only these. */
+:root {
+  color-scheme: light dark;
+  --canvas: var(--paper-50);
+  --surface: var(--paper-0);
+  --text: var(--ink-900);
+  --text-muted: var(--ink-600);
+  --line: var(--ink-200);
+  --line-soft: var(--ink-100);
+  --accent: var(--basil-700);
+  --accent-soft: var(--basil-100);
+  --on-accent: var(--paper-0);
+  --warning: var(--amber-700);
+  --warning-soft: var(--amber-100);
+  --danger: var(--brick-700);
+  --danger-soft: var(--brick-100);
+  --focus: var(--basil-700);
+  --radius: 8px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: var(--night-950);
+    --surface: var(--night-900);
+    --text: var(--mist-200);
+    --text-muted: var(--mist-400);
+    --line: var(--night-600);
+    --line-soft: var(--night-800);
+    --accent: var(--basil-300);
+    --accent-soft: #1f3a2c;
+    --on-accent: var(--night-950);
+    --warning: var(--amber-300);
+    --warning-soft: #3a2f14;
+    --danger: var(--brick-300);
+    --danger-soft: #3d1f19;
+    --focus: var(--basil-300);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--canvas);
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout */
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px clamp(12px, 3vw, 32px) 48px;
+}
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand h1 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.week-label {
+  font-size: 17px;
+  font-weight: 600;
+  min-width: 13ch;
+  text-align: center;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Buttons */
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 500;
+}
+.button:hover {
+  border-color: var(--text-muted);
+}
+.button.small {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.button.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-button:hover {
+  background: var(--line-soft);
+}
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Summary */
+.app-main {
+  padding-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.summary > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: grid;
+}
+.summary-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.summary-value {
+  font-size: 22px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.summary .is-warning {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+.summary .is-warning .summary-value {
+  color: var(--warning);
+}
+
+/* Issues */
+.issues {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.issues h2 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.issues ul {
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+.issues .link-button {
+  color: var(--text);
+}
+
+/* Week grid */
+.grid-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.week {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.week th,
+.week td {
+  border-bottom: 1px solid var(--line-soft);
+  border-right: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+.week thead th {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+}
+.week thead th.is-today {
+  color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.day-name {
+  text-transform: capitalize;
+}
+.day-date {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.person-col {
+  width: 170px;
+  text-align: left;
+  padding: 10px 12px;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+tbody .person-col {
+  display: table-cell;
+}
+.person-name {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+.person-role {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.hours-col {
+  width: 92px;
+  padding: 10px 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hours-value {
+  display: block;
+  font-weight: 600;
+}
+.hours-contract {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.hours-col.is-over .hours-value {
+  color: var(--danger);
+}
+
+.cell {
+  padding: 6px;
+  height: 72px;
+  position: relative;
+}
+.cell.is-over {
+  background: var(--accent-soft);
+}
+.cell.is-holiday,
+.cell.is-unavailable {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line-soft) 6px 12px);
+}
+.absence-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: grab;
+  touch-action: none;
+}
+.chip.has-problem {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.chip.is-dragging {
+  cursor: grabbing;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
+}
+.chip-flag {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex: none;
+}
+.add {
+  width: 100%;
+  min-height: 32px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+.cell:hover .add,
+.add:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .add {
+    opacity: 1;
+  }
+}
+
+.help {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+kbd {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+  background: var(--surface);
+}
+
+/* Dialog */
+.dialog {
+  width: min(440px, calc(100vw - 24px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
+}
+.dialog::backdrop {
+  background: rgb(18 22 20 / 0.45);
+}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 12px 4px 20px;
+}
+.dialog-head h2 {
+  font-size: 18px;
+}
+.fields {
+  display: grid;
+  gap: 14px;
+  padding: 8px 20px 4px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.field select,
+.field input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  min-height: 1.4em;
+}
+.error {
+  font-size: 14px;
+  color: var(--danger);
+  font-weight: 500;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+.spacer {
+  flex: 1;
+}
+
+/* Toast */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.toast {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--canvas);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+.toast .link-button {
+  color: var(--canvas);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions {
+    margin-left: 0;
+  }
+  .person-col {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .add {
+    transition: opacity 120ms ease;
+  }
+}
+
+@media print {
+  .actions,
+  .week-nav button,
+  .add,
+  .help,
+  .toast-region,
+  .issues .link-button {
+    display: none;
+  }
+  .app {
+    max-width: none;
+    padding: 0;
+  }
+  .grid-scroll {
+    overflow: visible;
+    border: 0;
+  }
+  .week {
+    min-width: 0;
+    font-size: 11px;
+  }
+  .chip {
+    border-width: 1px;
+    background: none;
+  }
+}
