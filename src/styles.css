@@ -424,6 +424,7 @@ kbd {
 
 /* Dialog */
 .dialog {
+  margin: auto;
   width: min(440px, calc(100vw - 24px));
   padding: 0;
   border: 1px solid var(--line);
